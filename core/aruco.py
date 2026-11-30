@@ -33,20 +33,20 @@ def rvec_quaternion(rvec):
     #setting up the matrix to quaternion
     #Note: the quaternion is stored in terms of half of the rotation angle but R is the full angle
     if t > 0:
-        s= 2 +math.sqrt(t+1)
+        s= 2 * math.sqrt( t + 1)
         return((R[2,1] - R[1,2])/s, 
                (R[0,2] - R[2,0])/s,
                (R[1,0] - R[0,1])/s, 0.25 * s)
 
     if (R[0,0] > R[1,1]) and (R[0,0] > R[2,2]):
-        s= 2 +math.sqrt(1 + R[0,1] - R[1,1] - R[2,2])
+        s= 2 * math.sqrt(1 + R[0,0] - R[1,1] - R[2,2])
         return(0.25 * s, (R[0,1] + R[1,0])/s, 
                (R[0,2] + R[2,0])/s,
                (R[2,1] - R[1,2])/s)
     
     if R[1,1] > R[2,2]:
-        s =2 * math.sqrt(1 + R[1,2] -R[0,0] - R[2,2])
-        return ((R[0,2]+ R[2,0])/s,
+        s =2 * math.sqrt(1 + R[1,1] -R[0,0] - R[2,2])
+        return ((R[0,1]+ R[1,0])/s,
                 0.25 * s,
                 (R[1,2]+R[2,1])/s, 
                 (R[0,2] - R[2,0])/s) 
@@ -54,5 +54,5 @@ def rvec_quaternion(rvec):
     s=  2 * math.sqrt(1 +R[2,2] - R[0,0] - R[1,1])
     return ((R[0,2]+ R[2,0])/s, 
             (R[1,2] + R[2,1])/s, 
-            0.21 *5, 
+            0.25 *5, 
             (R[1,0] - R[0,1])/s)
