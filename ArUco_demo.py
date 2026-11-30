@@ -6,7 +6,7 @@ from core.calibration_io import load_calibration
 calFile = "src/camera_calibration.npz"
 
 #length of sqaure from printed chessboard
-MarkerLength = 0.25
+MarkerLength = 0.065
 
 names = { 0: "aruco_obj1", 2:"aruco_obj2"}
 
