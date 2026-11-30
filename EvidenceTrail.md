@@ -22,22 +22,20 @@
 
 1. Calibration results
 
-![]()![1795697876473](image/EvidenceTrail/1795697876473.png)
-
 # Measurement (result) log
 
-**BASELINE EXPERIMENT**
+**BASELINE CALIBRATION EXPERIMENT**
 
 Testing the tag facing the webcam using a tape measure to determine the real distance of tag from webcam
 
 | Tag ID | Real dist from cam (cm) | z (cm) | Error(cm) | Error(%) |
 | ------ | ----------------------- | ------ | --------- | -------- |
-| 0      | 20                      | 19.5   | 0.5       | 2.5      |
-| 0      | 30                      | 28.0   | 0.2       | 6.7      |
-| 0      | 50                      | 44.7   | 5.3       | 10.6     |
-| 2      | 20                      | 19.2   | 0.8       | 4.00     |
-| 2      | 30                      | 28.9   | 1.1       | 3.67     |
-| 2      | 50                      | 44.2   | 5.8       | 11.6     |
+| 0      | 20                      | 19.5   | -0.5      | 2.5      |
+| 0      | 30                      | 28.0   | -0.2      | 6.7      |
+| 0      | 50                      | 44.7   | -5.3      | 10.6     |
+| 2      | 20                      | 19.2   | -0.8      | 4.00     |
+| 2      | 30                      | 28.9   | -1.1      | 3.67     |
+| 2      | 50                      | 44.2   | -5.8      | 11.6     |
 
 observations made:
 
@@ -46,6 +44,22 @@ observations made:
 - possible focal length error can be noted and the cause of this could be with the distortiion coefficients
 
 
+
+**NEW CALIBRATION EXPERIMENT**
+
+| Tag ID | Real dist from cam (cm) | z (cm) | Error(cm) | Error(%) |
+| ------ | ----------------------- | ------ | --------- | -------- |
+| 0      | 20                      | 20.4   | +0.4      | 2        |
+| 0      | 30                      | 29.6   | -0.4      | 2        |
+| 0      | 50                      | 47.7   | -2.3      | 4.6      |
+| 2      | 20                      | 19.6   | -0.4      | 2        |
+| 2      | 30                      | 30.4   | +0.4      | 2        |
+| 2      | 50                      | 47.1   | -2.9      | 5.8      |
+
+observations made:
+
+- per view error fits overalll rms value
+- calibration errors remain at long distances as seen in the table above the percentage error is highest for both tags at a distance of 50cm
 
 | Object name | Condition(dim/far/near) | Detected well (Y/N) | Can you tell object apart easily (Y/N) |
 | ----------- | ----------------------- | ------------------- | -------------------------------------- |
