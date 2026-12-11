@@ -15,7 +15,8 @@
 | Issue found                                                                                                                                                             | Reason                                                                                             | Suggested fix                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Cannot run the calibration and aruco marker detection scripts directly(local PC webcam)                                                                                 | The initial scripts makes use of a loop that accesses camera directly which would                  | * Separate the main function where the logic is found from the loop* Use If “__name__” == ”__main__” to allow ROS to reuse, then put the loop |
-| Calibration results not eligible for use due to poor rms scoreOn first run - rms = 8.184 pixelsSecond run= 3.402 pixelspixels target value= 0.5 pixels(local PC webcam) | Not confirmed yet.<br />//Possible cause- checkerboard is printed on a thin or less rigid material |                                                                                                                                                               |
+| Calibration results not eligible for use due to poor rms scoreOn first run - rms = 8.184 pixelsSecond run= 3.402 pixelspixels target value= 0.5 pixels(local PC webcam) | Not confirmed yet.<br />//Possible cause- checkerboard is printed on a thin or less rigid material | more frames need to be taken with different orientation and a maximum tilt angle of 45 degrees. after recalibration with 18 frames, rms is reduced to 1.94px |
+|                                                                                                                                                                         |                                                                                                    |                                                                                                                                                               |
 | in pose estimation - z underestimates and the error grows as distance grows and this trend is seen with both tags                                                       | suspected cause could be due to wrong calibration and webcam autofocus                             | recalibration is needed and retesting is needed                                                                                                               |
 
 # results screenshots log
@@ -42,8 +43,6 @@ observations made:
 - the error grows with distance: 3% at 20cm and 11% at 50cm
 - both tags behave the same way - the same display can be seen from both tags
 - possible focal length error can be noted and the cause of this could be with the distortiion coefficients
-
-
 
 **NEW CALIBRATION EXPERIMENT**
 
