@@ -3,7 +3,7 @@ from core.aruco import detect_markers, estimate_pose, rvec_quaternion
 from core.calibration_io import load_calibration
 
 #calibration for camera
-calFile = "src/camera_calibration.npz"
+calFile = "camera_calibration.npz"
 
 #length of sqaure from printed chessboard
 MarkerLength = 0.065
