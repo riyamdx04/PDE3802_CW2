@@ -1,3 +1,7 @@
 numpy
-opencv-contrib-python>=4.7
-Pillow
+opencv-contrib-python>=4.8
+scipy
+pyyaml
+pillow
+ultralytics
+ncnn
