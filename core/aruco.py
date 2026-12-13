@@ -13,7 +13,7 @@ def detect_markers(frame):
     return corners, ids
 
 def estimate_pose(markerCorners,cameraMatrix, dist_coeffs,markerLen):
-    """REturn (rvec, tvec) of one marker in the camera frame"""
+    """Return (rvec, tvec) of one marker in the camera frame"""
     h = markerLen/2.0
 
     #adjusting corners
@@ -57,5 +57,5 @@ def rvec_quaternion(rvec):
     s=  2 * math.sqrt(1 +R[2,2] - R[0,0] - R[1,1])
     return ((R[0,2]+ R[2,0])/s, 
             (R[1,2] + R[2,1])/s, 
-            0.25 *5, 
+            0.25 *s, 
             (R[1,0] - R[0,1])/s)

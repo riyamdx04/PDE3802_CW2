@@ -2,14 +2,17 @@ import cv2
 from core.aruco import detect_markers, estimate_pose, rvec_quaternion
 from core.calibration_io import load_calibration
 
-#calibration for camera
-calFile = "camera_calibration.npz"
+# Path to the camera calibration file
+calFile = "calibration/camera_calibration.npz"
 
-#length of sqaure from printed chessboard
-MarkerLength = 0.065
+# Physical width of the ArUco marker in metres (36 mm)
+MarkerLength = 0.036
 
-names = { 0: "aruco_obj1", 2:"aruco_obj2"}
-
+# ArUco marker IDs and their corresponding objects
+names = {
+    0: "earphone_container",
+    2: "book"
+}
 #function to run the marker detction safely 
 def liveCam():
     K, dist, calib_size = load_calibration(calFile)
