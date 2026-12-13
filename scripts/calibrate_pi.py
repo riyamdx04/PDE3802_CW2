@@ -1,6 +1,5 @@
 
-"""Calibrate the Raspberry Pi Camera using a chessboard."""
-
+"""Calibrate a Raspberry Pi Camera or USB webcam using a chessboard."""
 import argparse
 import os
 import time
@@ -37,6 +36,13 @@ def main():
     parser.add_argument("--frames", type=int, default=25)
     parser.add_argument("--size", default="640x480")
     parser.add_argument("--timeout", type=int, default=600)
+    # Select the type of camera connected to the Raspberry Pi
+    parser.add_argument(
+        "--source",
+        choices=["auto", "picamera", "opencv"],
+        default="auto",
+        help="Select the camera source"
+    )
 
     parser.add_argument(
         "--images-dir",
@@ -86,10 +92,10 @@ def main():
     os.makedirs(images_directory, exist_ok=True)
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-    # Use the Raspberry Pi Camera only
+    # Initialise the selected camera
     camera = Camera(
         size=image_size,
-        source="picamera"
+        source=args.source
     )
 
     object_points = []
@@ -106,7 +112,8 @@ def main():
         0.001
     )
 
-    print("Raspberry Pi Camera calibration started")
+    print("Camera calibration started")
+    print(f"Camera source: {camera.kind}")
     print(f"Resolution: {width} x {height}")
     print(f"Chessboard: {args.cols} x {args.rows} inner corners")
     print(f"Square size: {args.square} metres")
@@ -232,7 +239,7 @@ def main():
                     2
                 )
 
-                cv2.imshow("PiCamera Calibration", display)
+                cv2.imshow("Camera Calibration", display)
 
                 # Press Q to finish capturing calibration views
                 if cv2.waitKey(1) & 0xFF == ord("q"):
@@ -260,7 +267,7 @@ def main():
         image_size
     )
 
-    # Save the Raspberry Pi Camera calibration results
+    # Save the camera calibration results
     np.savez(
         output_path,
         camera_matrix=camera_matrix,
@@ -268,7 +275,8 @@ def main():
         image_size=np.array(image_size),
         rms=rms,
         num_views=len(image_points),
-        square_size_m=args.square
+        square_size_m=args.square,
+        camera_source=args.source
     )
 
     # Display the final calibration results
