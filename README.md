@@ -1,9 +1,85 @@
 # PDE3802 Coursework 2 - 3D Object Pose Estimation
 
-## Team Members
+## Team Members (Group no: 2)
 
-- Deveshi
-- Riya
+- Deveshi Dowlol
+- Namrata Nunkoo
+
+## Folder structure
+
+```
+.                                                it commit -a")
+│   .gitignoremra\Desktop\PDE3802CW2\PDE3802_CW2> 
+│   EvidenceTrail.md
+│   PDE3802_CW2_DEMO.mp4
+│   PDE3802_CW2_Slides.pptx
+│   README.md
+│   requirements.txt
+│   training.ipynb
+│   
+├───AruCo_Tags
+│       aruco_id0.jpg
+│       aruco_id2.jpg
+│     
+├───calibration
+│       camera_calibration.npz
+│       camera_calibration_usb.npz
+│     
+├───config
+│       objects.yaml
+│     
+├───core
+│   │   aruco.py
+│   │   calibration.py
+│   │   calibration_io.py
+│   │   camera.py
+│   │   color_detect.py
+│   │   config.py
+│   │   keypoint_detector.py
+│   │   pipeline.py
+│   │   pose_utils.py
+│   │   position.py
+│   │   ros_output.py
+│   │   __init__.py
+│   │   
+│   └───__pycache__
+│           aruco.cpython-314.pyc
+│           calibration_io.cpython-314.pyc
+│         
+├───docs
+│       Assessment_2_Description.pdf
+│     
+├───image
+│   └───EvidenceTrail
+├───models
+│   │   best.pt
+│   │   
+│   └───best_ncnn_model
+│           metadata.yaml
+│           model.ncnn.bin
+│           model.ncnn.param
+│         
+├───observations
+├───results
+│       rvizFrames.jpeg
+│     
+├───rviz
+│       object_poses.rviz
+│     
+├───scripts
+│       aruco_demo.py
+│       calibrate_pi.py
+│       run_pose.py
+│       test_keypoints.py
+│       __init__.py
+│     
+├───tests
+│       test_core.py
+│       __init__.py
+│     
+└───ui
+        object_ui.py
+```
 
 ## Project Overview
 
@@ -19,13 +95,13 @@ Python dashboard.
 
 ## Objects Detected
 
-| Object | Detection Method | ArUco ID | TF Frame |
-|---|---|---|---|
-| Earphone container | ArUco | 0 | earphone_container |
-| Book | ArUco | 2 | book |
-| Mug | YOLO Pose | N/A | mug_frame |
-| Bottle | YOLO Pose | N/A | bottle_frame |
-| Calculator | YOLO Pose | N/A | calculator_frame |
+| Object             | Detection Method | ArUco ID | TF Frame           |
+| ------------------ | ---------------- | -------- | ------------------ |
+| Earphone container | ArUco            | 0        | earphone_container |
+| Book               | ArUco            | 2        | book               |
+| Mug                | YOLO Pose        | N/A      | mug_frame          |
+| Bottle             | YOLO Pose        | N/A      | bottle_frame       |
+| Calculator         | YOLO Pose        | N/A      | calculator_frame   |
 
 All object poses are expressed relative to camera_frame.
 
@@ -62,30 +138,30 @@ All object poses are expressed relative to camera_frame.
 
 ## Project Structure
 
-| File or Folder | Purpose |
-|---|---|
-| config/objects.yaml | Object names, dimensions, thresholds and 3D keypoints |
-| core/aruco.py | ArUco detection and pose estimation |
-| core/camera.py | Reusable camera interface |
-| core/calibration.py | Manual webcam calibration |
-| core/calibration_io.py | Loads camera calibration parameters |
-| core/config.py | Reads and processes configuration settings |
-| core/keypoint_detector.py | YOLO keypoint detection |
-| core/pose_utils.py | Pose estimation and smoothing |
-| core/pipeline.py | Integrates ArUco and YOLO processing |
-| core/ros_output.py | Publishes ROS 2 transforms and images |
-| scripts/calibrate_pi.py | Camera calibration on Raspberry Pi |
-| scripts/run_pose.py | Main live detection program |
-| scripts/aruco_demo.py | Standalone ArUco testing script |
-| scripts/test_keypoints.py | Pose estimation testing using an image |
-| ui/object_ui.py | Live object pose dashboard |
-| rviz/object_poses.rviz | Saved RViz visualisation configuration |
-| models/best.pt | Trained PyTorch pose model |
-| models/best_ncnn_model/ | Exported NCNN model for Raspberry Pi |
-| calibration/ | Camera calibration parameters |
-| tests/test_core.py | Automated unit tests |
-| requirements.txt | Python dependencies |
-| EvidenceTrail.md | Development decisions and testing evidence |
+| File or Folder            | Purpose                                               |
+| ------------------------- | ----------------------------------------------------- |
+| config/objects.yaml       | Object names, dimensions, thresholds and 3D keypoints |
+| core/aruco.py             | ArUco detection and pose estimation                   |
+| core/camera.py            | Reusable camera interface                             |
+| core/calibration.py       | Manual webcam calibration                             |
+| core/calibration_io.py    | Loads camera calibration parameters                   |
+| core/config.py            | Reads and processes configuration settings            |
+| core/keypoint_detector.py | YOLO keypoint detection                               |
+| core/pose_utils.py        | Pose estimation and smoothing                         |
+| core/pipeline.py          | Integrates ArUco and YOLO processing                  |
+| core/ros_output.py        | Publishes ROS 2 transforms and images                 |
+| scripts/calibrate_pi.py   | Camera calibration on Raspberry Pi                    |
+| scripts/run_pose.py       | Main live detection program                           |
+| scripts/aruco_demo.py     | Standalone ArUco testing script                       |
+| scripts/test_keypoints.py | Pose estimation testing using an image                |
+| ui/object_ui.py           | Live object pose dashboard                            |
+| rviz/object_poses.rviz    | Saved RViz visualisation configuration                |
+| models/best.pt            | Trained PyTorch pose model                            |
+| models/best_ncnn_model/   | Exported NCNN model for Raspberry Pi                  |
+| calibration/              | Camera calibration parameters                         |
+| tests/test_core.py        | Automated unit tests                                  |
+| requirements.txt          | Python dependencies                                   |
+| EvidenceTrail.md          | Development decisions and testing evidence            |
 
 The __init__.py files identify directories as Python
 packages and support consistent imports.
@@ -118,11 +194,11 @@ ROS 2 vision environment.
 
 The existing demonstration containers are:
 
-| Container | Purpose |
-|---|---|
+| Container                 | Purpose               |
+| ------------------------- | --------------------- |
 | cw2_deveshi_detection_gui | Live object detection |
-| cw2_deveshi_rviz | RViz visualisation |
-| cw2_deveshi_visualisation | UI dashboard |
+| cw2_deveshi_rviz          | RViz visualisation    |
+| cw2_deveshi_visualisation | UI dashboard          |
 
 All containers access the same project directory mounted
 at /workspace.
@@ -342,12 +418,12 @@ python3 -m scripts.run_pose \
 
 ## ROS 2 Topics and Transforms
 
-| Topic | Purpose |
-|---|---|
-| /tf | Publishes object positions and orientations |
-| /debug/image | Publishes the annotated camera image |
-| /rosout | Publishes ROS 2 logging information |
-| /parameter_events | Publishes parameter-related events |
+| Topic             | Purpose                                     |
+| ----------------- | ------------------------------------------- |
+| /tf               | Publishes object positions and orientations |
+| /debug/image      | Publishes the annotated camera image        |
+| /rosout           | Publishes ROS 2 logging information         |
+| /parameter_events | Publishes parameter-related events          |
 
 The transforms contain:
 
@@ -400,17 +476,17 @@ are recorded in EvidenceTrail.md.
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---|---|
-| Camera not detected | Check the USB connection using lsusb and v4l2-ctl |
-| Camera fails after reconnection | Verify the host camera device and Docker device mapping |
-| ROS commands unavailable | Source the ROS 2 Jazzy environment inside Docker |
-| ROS topics not received | Check ROS_DOMAIN_ID and DDS transport settings |
-| RViz displays no frames | Start detection and check that the fixed frame is camera_frame |
-| Dashboard displays no image | Verify that /debug/image is being published |
-| Incorrect distances | Check camera calibration, resolution and object dimensions |
-| Unstable pose estimates | Check lighting, keypoint accuracy and calibration quality |
-| Raspberry Pi overheats | Use cooling and avoid unnecessary display windows |
+| Problem                         | Solution                                                       |
+| ------------------------------- | -------------------------------------------------------------- |
+| Camera not detected             | Check the USB connection using lsusb and v4l2-ctl              |
+| Camera fails after reconnection | Verify the host camera device and Docker device mapping        |
+| ROS commands unavailable        | Source the ROS 2 Jazzy environment inside Docker               |
+| ROS topics not received         | Check ROS_DOMAIN_ID and DDS transport settings                 |
+| RViz displays no frames         | Start detection and check that the fixed frame is camera_frame |
+| Dashboard displays no image     | Verify that /debug/image is being published                    |
+| Incorrect distances             | Check camera calibration, resolution and object dimensions     |
+| Unstable pose estimates         | Check lighting, keypoint accuracy and calibration quality      |
+| Raspberry Pi overheats          | Use cooling and avoid unnecessary display windows              |
 
 ## Limitations and Future Improvements
 
@@ -427,14 +503,14 @@ are recorded in EvidenceTrail.md.
 
 ## Team Contributions
 
-| Area | Riya | Deveshi |
-|---|---|---|
-| Research and Development | Conducted background research on object detection, keypoint detection and computer vision techniques. | Implemented the 3D pose estimation workflow using PnP, rotation vectors, quaternions and pose smoothing. |
-| Dataset and Object Configuration | Captured images of the tagless objects and annotated their keypoints to prepare the training dataset. | Configured object dimensions, measured 3D keypoint coordinates and defined individual object coordinate frames. |
-| Model Development and Integration | Trained the YOLO pose model for the three tagless objects. | Integrated the trained model into the object detection pipeline and prepared it for Raspberry Pi deployment. |
-| ArUco Detection and System Integration | Developed the initial ArUco marker detection system and performed initial camera calibration and testing. | Combined ArUco and YOLO detection into a unified real-time 3D pose estimation system. |
-| Testing and Visualisation | Tested the initial detection system and evaluated camera calibration and marker detection results. | Implemented automated unit tests, ROS 2 transform publishing, RViz visualisation and the live UI dashboard. |
-| Version Control | Maintained the Riya development branch through meaningful Git commits. | Maintained the Deveshi development branch through meaningful Git commits. |
+| Area                                   | Namrata                                                                                                   | Deveshi                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Research and Development               | Conducted background research on object detection, keypoint detection and computer vision techniques.     | Implemented the 3D pose estimation workflow using PnP, rotation vectors, quaternions and pose smoothing.        |
+| Dataset and Object Configuration       | Captured images of the tagless objects and annotated their keypoints to prepare the training dataset.     | Configured object dimensions, measured 3D keypoint coordinates and defined individual object coordinate frames. |
+| Model Development and Integration      | Trained the YOLO pose model for the three tagless objects.                                                | Integrated the trained model into the object detection pipeline and prepared it for Raspberry Pi deployment.    |
+| ArUco Detection and System Integration | Developed the initial ArUco marker detection system and performed initial camera calibration and testing. | Combined ArUco and YOLO detection into a unified real-time 3D pose estimation system.                           |
+| Testing and Visualisation              | Tested the initial detection system and evaluated camera calibration and marker detection results.        | Implemented automated unit tests, ROS 2 transform publishing, RViz visualisation and the live UI dashboard.     |
+| Version Control                        | Maintained the Riya development branch through meaningful Git commits.                                    | Maintained the Deveshi development branch through meaningful Git commits.                                       |
 
 Both team members contributed to the development of
 the final project through complementary responsibilities,
@@ -453,3 +529,41 @@ ROS 2 communication and live visualisation on Raspberry Pi.
 
 The modular structure allows individual components to be
 tested, maintained and improved independently.
+
+## References
+
+Medium (September 2024) What is SolvePnP and how does
+it work. Available at:
+https://medium.com/@abdulhaq.ah/what-is-solvepnp-and-how-does-it-work-d9ac70823724
+(Accessed: 26 November 2026).
+
+Kevin Wood. (September 2023) OpenCV Python Camera Calibration (Intrinsic, Extrinsic,
+Distortion). Available at: https://www.youtube.com/watch?v=H5qbRTikxI4&t=5s
+(Accessed: 15 November 2026).
+
+OpenCV (December 2025) Pose computation overview Available at:
+https://docs.opencv.org/4.13.0/d5/d1f/calib3d_solvePnP.html (Accessed: 15
+November 2026).
+
+OpenCV (June 2023) ArUco marker detection Available at: https://docs.opencv.org/3.4.20/d9/d6a/group__aruco.html (Accessed: 20
+November 2026).
+
+Medium(September 2025) ArUco marker detection Available at:
+https://medium.com/@dmdinithipurna/understanding-quaternions-67cf263c276f
+(Accessed: 25 November 2026).
+
+Medium(September 2025) Quaternion Rotation in 3D: A Solution to Gimbal Lock. Available at:
+https://medium.com/@ratwolf/quaternion-3d-rotation-32a3de61a373(Accessed: 25
+November 2026).
+
+Ultralytics (2024). YOLO11 documentation (pose estimation, NCNN export). docs.ultralytics.com
+
+Open Robotics (n.d.) ROS 2 Jazzy documentation. Available at: https://docs.ros.org/en/jazzy/
+(Accessed: 16 December 2026
+
+Roboflow(n.d.) Roboflow documentation. Available at: https://docs.roboflow.com/ (Accessed: 16 December
+2026)
+
+Middlesex University (2026) PDE3802 Week 9: Raspberry Pi and Docker. Unpublished teaching material.-
+
+MiddlesexUniversity (2026) PDE3802 Week 11: Keypoints to pose. Unpublished teaching material.
