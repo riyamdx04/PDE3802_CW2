@@ -11,7 +11,7 @@ import tkinter as tk
 from tkinter import ttk
 
 import rclpy
-from cv_bridge import CvBridge
+import numpy as np
 from PIL import Image, ImageTk
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -22,11 +22,11 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 # Change these to your 5 objects: (name on screen, TF frame name)
 OBJECTS = [
-    ("Mug (ArUco)", "mug_frame"),
-    ("Bottle (ArUco)", "bottle_frame"),
-    ("Cereal box", "cereal_box_frame"),
-    ("Book", "book_frame"),
-    ("Game box", "game_box_frame"),
+    ("Earphone container", "earphone_container"),
+    ("Book", "book"),
+    ("Mug", "mug_frame"),
+    ("Bottle", "bottle_frame"),
+    ("Calculator", "calculator_frame"),
 ]
 LOST_AFTER = 1.0  # seconds without an update before an object counts as lost
 
@@ -36,12 +36,11 @@ class UiNode(Node):
 
     def __init__(self):
         super().__init__("object_ui")
-        self.declare_parameter("image_topic", "/camera/image_raw")
+        self.declare_parameter("image_topic", "/debug/image")
         self.declare_parameter("camera_frame", "camera_frame")
         topic = self.get_parameter("image_topic").value
         self.camera_frame = self.get_parameter("camera_frame").value
 
-        self.bridge = CvBridge()
         self.latest_image = None
         self.create_subscription(ImageMsg, topic, self.on_image, qos_profile_sensor_data)
 
@@ -50,7 +49,19 @@ class UiNode(Node):
         self.seen = {}  # frame -> (last TF timestamp, time we noticed it)
 
     def on_image(self, msg):
-        self.latest_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding="rgb8")
+        # Convert the ROS image into a numpy array
+        image = np.frombuffer(bytes(msg.data), dtype=np.uint8)
+        
+        # Reshape the image, accounting for row padding
+        image = image.reshape(msg.height, msg.step)
+        image = image[:, :msg.width * 3 ]
+        image = image.reshape(msg.height, msg.width, 3)
+        
+        # Convert BGR to RGB for the dashboard
+        if msg.encoding == "bgr8":
+            image = image [:, :, ::-1]
+        
+        self.latest_image = image.copy()        
 
     def position_of(self, frame):
         """Return (x, y, z) in metres, or None if the object is not visible."""
@@ -91,7 +102,12 @@ class Dashboard:
         self.table = ttk.Treeview(panel, columns=columns, show="headings", height=len(OBJECTS))
         for column, heading in zip(columns, headings):
             self.table.heading(column, text=heading)
-            self.table.column(column, width=130 if column == "object" else 90, anchor="center")
+            # Give longer object names enough space in the table
+            if column == "object":
+                 column_width = 160
+            else:
+                column_width = 75
+            self.table.column(column, width=column_width, anchor="center")
         self.table.tag_configure("found", background="#c8f7c5")
         for name, frame in OBJECTS:
             self.table.insert("", "end", iid=frame)
@@ -99,12 +115,11 @@ class Dashboard:
 
         self.summary = ttk.Label(panel, font=("TkDefaultFont", 14, "bold"))
         self.summary.pack(pady=10)
-        ttk.Button(panel, text="Save screenshot", command=self.save).pack()
 
         self.refresh()
 
     def refresh(self):
-        """Redraw about 15 times a second."""
+        """Redraw about 5 times a second."""
         image = self.node.latest_image
         if image is not None:
             picture = Image.fromarray(image)
@@ -125,13 +140,7 @@ class Dashboard:
             self.table.item(frame, values=values, tags=("found",))
         self.summary.configure(text=f"{found} of {len(OBJECTS)} objects visible")
 
-        self.root.after(66, self.refresh)
-
-    def save(self):
-        if self.node.latest_image is not None:
-            filename = time.strftime("screenshot_%Y%m%d_%H%M%S.png")
-            Image.fromarray(self.node.latest_image).save(filename)
-            self.node.get_logger().info(f"Saved {filename}")
+        self.root.after(200, self.refresh)
 
 
 def spin(node):
