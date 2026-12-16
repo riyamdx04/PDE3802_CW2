@@ -7,14 +7,14 @@ camera:
 detector:
   model: models/best_ncnn_model # on the laptop you can pass models/best.pt instead
   conf: 0.5 # box confidence
-  keypoint_conf: 0.5 # a keypoint below this is ignored
+  keypoint_conf: 0.3 # a keypoint below this is ignored
 
 # ---- the 2 tagged objects -------------------------------------------------------------------
 aruco:
   tag_size_m: 0.036 # MEASURE the black square with a ruler (metres)
   tags:
-    0: { name: earphone_container, frame: tagged_1_frame } # id printed on the tag -> TF frame name
-    2: { name: book, frame: tagged_2_frame }
+    0: { name: earphone_container, frame: earphone_container } # id printed on the tag -> TF frame name
+    2: { name: book, frame: book }
 
 # ---- the 3 tagless objects (the YOLO pose model; class names must match the model) ----------
 # keypoints_3d: 6 rows of [x, y, z] in METRES, in the SAME order as your labels 0..5.
@@ -25,12 +25,12 @@ keypoint_objects:
   mug:
     frame: mug_frame
     keypoints_3d:
-      - [0.037, 0.000, 0.090] # keypoint 0: describe where it is
-      - [-0.037, 0.000, 0.090] # keypoint 1
-      - [0.000, 0.037, 0.090] # keypoint 2
-      - [0.000, -0.037, 0.090] # keypoint 3
-      - [0.065, 0.000, 0.090] # keypoint 4
-      - [0.030, 0.000, 0.025] # keypoint 5
+      - [0.0375, 0.000, 0.090] # keypoint 0: describe where it is
+      - [0.0645, 0.000, 0.090] # keypoint 1
+      - [0.000, 0.0375, 0.090] # keypoint 2
+      - [0.0300, 0.000, 0.024] # keypoint 3
+      - [0.000, -0.0375, 0.090] # keypoint 4
+      - [-0.0375, 0.000, 0.090] # keypoint 5
   bottle:
     frame: bottle_frame
     keypoints_3d:
