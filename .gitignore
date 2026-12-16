@@ -9,3 +9,5 @@ runs/
 # Crash dumps and  temporary editor files 
 /core.[0-9]*
 *.swp
+*.mp4
+PDE3802_CW2_Slides.pptx
