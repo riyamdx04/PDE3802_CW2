@@ -1,9 +1,11 @@
 import cv2
 import numpy as np
+from pathlib import Path
+from core.config import resolve
 
 # 10 x 7 squares = 9 x 6 INNER corners
 PATTERN = (9, 6)
-SQUARE_SIZE = 0.025  # square width in metres from chessboard
+SQUARE_SIZE = 0.026  # square width in metres from chessboard
 MIN_VIEWS = 12       # aim for 15-20 varied successful views
 
 # The board is flat: all object-point Z coordinates are 0
@@ -55,8 +57,8 @@ def main():
     rms, camera_matrix, dist_coeffs, rvecs, tvecs = cv2.calibrateCamera(
         object_points, image_points, image_size, None, None)
 
-    #if one view is too big, the image is deleted and recalibrated
-    #therefore rms should be ideally under 0.5px
+    # Calculate the reprojection error for each calibration view
+    # A lower reprojection error generally indicates better calibration
     for i, (op,ip) in enumerate(zip(object_points, image_points)):
         proj, _= cv2.projectPoints(op,rvecs[i], tvecs[i], camera_matrix, dist_coeffs)
         err = cv2.norm(ip.reshape(-1,2),proj.reshape(-1,2), cv2.NORM_L2)/np.sqrt(len(proj))
@@ -65,13 +67,23 @@ def main():
     print("Camera matrix K:\n", camera_matrix)
     print("Distortion coefficients:\n", dist_coeffs.ravel())
     print(f"RMS reprojection error: {rms:.3f} pixels")
-    np.savez("camera_calibration.npz",
-            camera_matrix=camera_matrix, 
-            dist_coeffs=dist_coeffs,
-            image_size=np.array(image_size), 
-            rms = rms, 
-            num_views = len(image_points))
-    print("Saved camera_calibration.npz")
+    # Save the webcam calibration separately from the PiCamera calibration
+    output_path = resolve("calibration/camera_calibration_webcam.npz")
 
+    # Create the calibration directory if it does not exist
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+
+    # Save the camera parameters and calibration results
+    np.savez(
+        output_path,
+        camera_matrix=camera_matrix,
+        dist_coeffs=dist_coeffs,
+        image_size=np.array(image_size),
+        rms=rms,
+        num_views=len(image_points),
+        square_size_m=SQUARE_SIZE
+    )
+
+    print(f"Webcam calibration saved to: {output_path}")
 if __name__ == "__main__":
     main()

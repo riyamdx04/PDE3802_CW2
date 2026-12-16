@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+build/
+install/
+log/
+runs/
+# Crash dumps and  temporary editor files 
+/core.[0-9]*
+*.swp
