@@ -8,11 +8,14 @@
 ## Folder structure
 
 ```
-.
-│   .gitignore
+.                                                it commit -a")
+│   .gitignoremra\Desktop\PDE3802CW2\PDE3802_CW2> 
 │   EvidenceTrail.md
+│   PDE3802_CW2_DEMO.mp4
+│   PDE3802_CW2_Slides.pptx
 │   README.md
 │   requirements.txt
+│   training.ipynb
 │   
 ├───AruCo_Tags
 │       aruco_id0.jpg
@@ -46,6 +49,8 @@
 ├───docs
 │       Assessment_2_Description.pdf
 │     
+├───image
+│   └───EvidenceTrail
 ├───models
 │   │   best.pt
 │   │   
@@ -55,6 +60,9 @@
 │           model.ncnn.param
 │         
 ├───observations
+├───results
+│       rvizFrames.jpeg
+│     
 ├───rviz
 │       object_poses.rviz
 │     
