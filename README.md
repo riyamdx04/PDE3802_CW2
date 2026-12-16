@@ -427,18 +427,18 @@ are recorded in EvidenceTrail.md.
 
 ## Team Contributions
 
-| Task | Deveshi | Riya |
+| Area | Riya | Deveshi |
 |---|---|---|
-| Initial ArUco development | Contributed to pose estimation and axis visualisation | Implemented and tested early ArUco detection |
-| Camera calibration | Developed automated USB calibration workflow and deployed it on Raspberry Pi | Performed initial webcam calibration and recalibration tests |
-| Pose estimation | Integrated keypoint-based pose estimation and smoothing | Contributed to rotation and ArUco pose estimation corrections |
-| YOLO model deployment | Validated the trained model and exported it to NCNN | |
-| Integrated detection pipeline | Integrated ArUco and YOLO detection | |
-| ROS 2 integration | Implemented transform and annotated image publishing | |
-| RViz | Configured and tested live object frame visualisation | |
-| UI Dashboard | Integrated and tested the live dashboard | |
-| Automated testing | Implemented and executed unit tests | Contributed to early camera and ArUco testing |
-| Version control | Maintained development commits on Deveshi branch | Maintained development commits on Riya branch |
+| Research and Development | Conducted background research on object detection, keypoint detection and computer vision techniques. | Implemented the 3D pose estimation workflow using PnP, rotation vectors, quaternions and pose smoothing. |
+| Dataset and Object Configuration | Captured images of the tagless objects and annotated their keypoints to prepare the training dataset. | Configured object dimensions, measured 3D keypoint coordinates and defined individual object coordinate frames. |
+| Model Development and Integration | Trained the YOLO pose model for the three tagless objects. | Integrated the trained model into the object detection pipeline and prepared it for Raspberry Pi deployment. |
+| ArUco Detection and System Integration | Developed the initial ArUco marker detection system and performed initial camera calibration and testing. | Combined ArUco and YOLO detection into a unified real-time 3D pose estimation system. |
+| Testing and Visualisation | Tested the initial detection system and evaluated camera calibration and marker detection results. | Implemented automated unit tests, ROS 2 transform publishing, RViz visualisation and the live UI dashboard. |
+| Version Control | Maintained the Riya development branch through meaningful Git commits. | Maintained the Deveshi development branch through meaningful Git commits. |
+
+Both team members contributed to the development of
+the final project through complementary responsibilities,
+individual development branches and GitHub version control.
 
 The contribution table records the contributions identified
 from development and testing. Both members should confirm
