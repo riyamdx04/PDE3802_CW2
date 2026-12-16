@@ -556,7 +556,8 @@ Medium(September 2025) Quaternion Rotation in 3D: A Solution to Gimbal Lock. Ava
 https://medium.com/@ratwolf/quaternion-3d-rotation-32a3de61a373(Accessed: 25
 November 2026).
 
-Ultralytics (2024). YOLO11 documentation (pose estimation, NCNN export). docs.ultralytics.com
+Ultralytics (2024). YOLO11 documentation (pose estimation, NCNN export). Available at:
+https://docs.ultralytics.com
 
 Open Robotics (n.d.) ROS 2 Jazzy documentation. Available at: https://docs.ros.org/en/jazzy/
 (Accessed: 16 December 2026
