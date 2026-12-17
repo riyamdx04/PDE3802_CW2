@@ -15,12 +15,27 @@
 | Decision                       | Choice                                                                                                                                                      | Reason and rejected alternatives                                                                                                |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Team workflow                  | Separate branches for each member, pull request into main, mirror backup where necessary                                                                    | protect each member's commits.                                                                                                  |
-| ArUco dictionary and tag size | DICT_4X4_50, maker size of 0.065m                                                                                                                           | fewer bits gives more stable results                                                                                            |
-| Calibration                    | chessboard of 9x6 inner corners with 2.5cm small squares, calibrate camera using frame size of 640x480 with minimum 20 frames saved to create the .npz file | it is a standard method recommended from labsheets from earlier stages of project                                               |
+| ArUco dictionary and tag size | DICT_4X4_50, maker size of 0.036m                                                                                                                           | fewer bits gives more stable results                                                                                            |
+| Calibration                    | chessboard of 9x6 inner corners with 2.6cm small squares, calibrate camera using frame size of 640x480 with minimum 20 frames saved to create the .npz file | it is a standard method recommended from labsheets from earlier stages of project                                               |
 | Rotation format                | Rodrigues vector is converted to quarternion by passing through normalisation with the w component                                                          | this is used for ROS system and also avoid the gimbal lock.                                                                     |
 | Pose from a marker             | solvePnP with IPPE_SQUARE                                                                                                                                   | it is designed for the planar square markers                                                                                    |
 | Tagless Pose                   | SolvePnP using measured keypoints                                                                                                                           | gives full 6DoF pose from one camera without tags                                                                               |
 | Tageless detector              | Custom YOLO11n-pose model with 6 keypoints per object, imgsz = 416 and model is exported into NCNN                                                          | the export is needed as the raspberry pi can run small models and the keypoints are mapped to the 2D points needed for SolvePnP |
+
+# Dataset and training log
+
+| Task                                     | How it was done                                                                                                                                                                                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Object and classes                       | Bottle, calculator, mug (3 classes with 100 pictures each and 15 mixed pictures of them in one frame)                                                                                                                                                                                      |
+| Conditions applied when capturing images | - Dim and normal lighting- variation of distance from camera (30cm, 50cm, 80cm)<br />- orientation tilts variation with a maximum of 20°<br />- partial occlusion of keypoints<br />- rotation of object<br />- object mounted or handheld                                               |
+| Labelling                                | using roboflow, the skeletons with 6 keypoints per class are designed from the measured ones found in the tables from lab week11 (document:  PDE3802_Week11_Lab1_Keypoints_to_Pose)                                                                                                       |
+| Preprocessing                            | a split of 70/20/10 is used with criteria found in lab week11 (document: lab week11:  PDE3802_Week11_Lab1_Keypoints_to_Pose) such as:<br />- auto-orient<br />- augmentations for extra variations                                                                                      |
+| Training                                 | before beginning with training the dataset is checked for any possible empty files.<br /><br />Google Colab with runtime CPU T4 is used with model YOLO11n-pose and hyperparameters:<br />- epochs = 150 <br />- imgsz = 416<br />- batch = 16<br />- fliplr = 0.0<br />- patience = 30 |
+| Export                                   | NCNN model is used for Pi                                                                                                                                                                                                                                                                  |
+
+Result obtained after training:
+
+![1797492098006](image/EvidenceTrail/1797492098006.png)
 
 # Challenge(issues found) log
 
@@ -46,7 +61,7 @@ Testing the tag facing the webcam using a tape measure to determine the real dis
 | Tag ID | Real dist from cam (cm) | z (cm) | Error(cm) | Error(%) |
 | ------ | ----------------------- | ------ | --------- | -------- |
 | 0      | 20                      | 19.5   | -0.5      | 2.5      |
-| 0      | 30                      | 28.0   | -0.2      | 6.7      |
+| 0      | 30                      | 28.0   | -2.0      | 6.7      |
 | 0      | 50                      | 44.7   | -5.3      | 10.6     |
 | 2      | 20                      | 19.2   | -0.8      | 4.00     |
 | 2      | 30                      | 28.9   | -1.1      | 3.67     |
@@ -57,8 +72,6 @@ observations made:
 - the error grows with distance: 3% at 20cm and 11% at 50cm
 - both tags behave the same way - the same display can be seen from both tags
 - possible focal length error can be noted and the cause of this could be with the distortiion coefficients
-
-
 
 **NEW CALIBRATION EXPERIMENT (Webcam)**
 
@@ -76,17 +89,15 @@ observations made:
 - per view error fits overalll rms value
 - calibration errors remain at long distances as seen in the table above the percentage error is highest for both tags at a distance of 50cm
 
-
-
 **OVERALL PI CAMERA EXPERIMENT**
 
 | **Result**                           | **Details**                                                                                                                                             |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Experiment 3: Pi camera calibration        | 20 views, 640x480; RMS 0.289                                                                                                                                  |
+| Experiment 3: Pi camera calibration        | 20 views, 640x480; RMS 0.392px on last calibration made                                                                                                       |
 | Pi ArUco tracking                          | Both tags tracked at about 0.50 m and 0.54 m, about 7.7 fps (ArUco only)                                                                                     |
 | Pi keypoints                               | Tagged box and the bottle detected with YOLO enabled; mug detected, TF frame fixed after the config                                                          |
 | PC webcam keypoint test (live_kp_test.py) | Bottle z about 0.50 m, error 4.1 px (green, under 5 px); a pinhole check from dot spacing agreed with about 0.5 m. Mug: all 6 keypoints found, 9.7 px (red) |
 
-RViz TF Frames for all five objects: 
+RViz TF Frames for all five objects:
 
-![1797428977535](image/EvidenceTrail/1797428977535.jpg)
+![All objects in frame on RViz](results/rvizFrames.jpeg)
