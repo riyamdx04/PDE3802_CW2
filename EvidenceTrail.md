@@ -35,7 +35,7 @@
 
 Result obtained after training:
 
-![1797492098006](image/EvidenceTrail/1797492098006.png)
+![training Results](results/trainingResults.png)
 
 # Challenge(issues found) log
 
